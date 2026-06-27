@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Das Netzarchiv ist ein kurzes browserbasiertes Adventure-Game über ein Archiv zur Geschichte der Spider-Man-Comics.">
+  <meta name="author" content="HTML/CSS/JS Übung 9">
+  <title>Das Netzarchiv - Online Adventure</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="game-shell" aria-live="polite">
+    <section class="scene-panel" aria-labelledby="scene-title">
+      <div class="hero-art" role="img" aria-label="Comic-Archiv mit Ausgaben, Vitrinen und Forschungsterminal">
+        <img src="assets/title-comic-archive.png" alt="">
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="scene-copy">
+        <p class="kicker" id="chapter-label">Interaktives Adventure</p>
+        <h1 id="scene-title">Das Netzarchiv</h1>
+        <p id="scene-text">Im Keller der Hochschule wartet ein Comic-Archiv auf eine letzte Recherche zur Geschichte der Spider-Man-Hefte.</p>
+      </div>
+    </section>
+
+    <aside class="control-panel" aria-label="Spielsteuerung">
+      <div class="top-bar">
+        <button class="icon-button" id="manual-button" type="button" aria-label="Anleitung öffnen" title="Anleitung">?</button>
+        <button class="icon-button" id="restart-button" type="button" aria-label="Spiel neu starten" title="Neustart">↻</button>
+      </div>
+
+      <section class="stats" aria-label="Spielwerte">
+        <div>
+          <span>Mut</span>
+          <strong id="stat-courage">6</strong>
+        </div>
+        <div>
+          <span>Fokus</span>
+          <strong id="stat-focus">5</strong>
+        </div>
+        <div>
+          <span>Glück</span>
+          <strong id="stat-luck">4</strong>
+        </div>
+      </section>
+
+      <section class="inventory" aria-label="Inventar">
+        <h2>Inventar</h2>
+        <ul id="inventory-list"></ul>
+      </section>
+
+      <section class="choices" aria-label="Entscheidungen">
+        <h2>Entscheidung</h2>
+        <div id="choice-list"></div>
+      </section>
+
+      <p class="feedback" id="feedback" role="status"></p>
+    </aside>
+  </main>
+
+  <dialog id="manual-dialog">
+    <form method="dialog" class="manual">
+      <button class="icon-button close-button" aria-label="Anleitung schließen">×</button>
+      <h2>Manual</h2>
+      <p>Triff Entscheidungen, sammle Quellen und achte auf deine Werte. Manche Aktionen prüfen Mut, Fokus oder Glück.</p>
+      <ul>
+        <li><strong>Mut</strong> hilft bei riskanten Entscheidungen.</li>
+        <li><strong>Fokus</strong> hilft beim Prüfen alter Hefte.</li>
+        <li><strong>Glück</strong> verbessert Zufallsproben im Archiv.</li>
+      </ul>
+      <p>Das Spiel hat mehrere Enden. Ein Neustart ist jederzeit möglich.</p>
+    </form>
+  </dialog>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
